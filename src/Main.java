@@ -1,33 +1,49 @@
-import java.util.Scanner;
+public class Main {
 
-public class Main{
     public static void main(String[] args) {
+        Queue qA = new Queue();
+        Queue qB = new Queue();
+        Queue qC = new Queue();
 
-        BST tree = new BST();
-        int[] data = {50, 30, 70, 20, 40, 60, 80, 35, 45, 65};
+        // 1. Kuyrukları doldurma (Enqueue)
+        System.out.println("--- 1. ADD QUEUE (Enqueue) ---");
+        qA.enqueue(10);
+        qA.enqueue(20);
+        qA.enqueue(30);
 
-        for (int v : data) tree.insert(v);
-        AsciiTreePrinter.print(tree.root);
+        qB.enqueue(10);
+        qB.enqueue(20);
+        qB.enqueue(30);
 
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter a number to insert into the BST: ");
-        int userNum = sc.nextInt();
-        tree.insert(userNum);
+        qC.enqueue(10);
+        qC.enqueue(30); // Different element
+        qC.enqueue(20);
 
-        System.out.println(" BST after inserting " + userNum + ":");
-        AsciiTreePrinter.print(tree.root);
-
-
-        System.out.println("Search 45: " + (tree.search(45) ? "Found" : "Not found"));
-
-
-
-
-        tree.delete(30);
-        System.out.println(" BST after deleting 30:");
-        AsciiTreePrinter.print(tree.root);
+        qA.display();
+        qB.display();
+        qC.display();
         System.out.println();
 
+        // 2. FOUND İF THE METHOD İS EQUAL (areEqual)
+        System.out.println("--- 2. QUEUE COMPARISON ---");
+        System.out.println(" is qA and qB the same? (Expected: true): " + qA.areEqual(qA,qB));
+        System.out.println(" is qA and qC the same? (Expected: false - Different order): " + qA.areEqual(qA,qC));
 
+        qC.enqueue(40); // Different Size
+        System.out.println("New Size of qC size: " + qC.size);
+        System.out.println("is qA and qC the same? (Expected: false - Different size): " + qA.areEqual(qA,qC));
+        System.out.println();
+
+        // 3. Remove node from Queue (Dequeue)
+        System.out.println("--- 3. Remove node from Queue (Dequeue) ---");
+        int dequeuedVal = qA.dequeue(); // FIFO: deleted 10
+        System.out.println("Deleted node from qA: " + dequeuedVal);
+        qA.display();
+
+        dequeuedVal = qB.dequeue(); // FIFO: deleted 10
+        System.out.println("Deleted node from qB: " + dequeuedVal);
+
+        // qA and qB QUEUE COMPARISON
+        System.out.println("is qA and qB the same? (Expected: true)" + qA.areEqual(qA,qB));
     }
 }

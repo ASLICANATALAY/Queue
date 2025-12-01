@@ -1,8 +1,8 @@
 public class Node {
-    int val;
-    Node left, right;
-    Node(int v) {
-        this.val = v;
-        left = right = null;
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
     }
 }
